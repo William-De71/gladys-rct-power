@@ -1,0 +1,19 @@
+Gladys RCT Power integration
+Copyright 2026 William Deren
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It reads the RCT Power inverters of the user's own network. RCT Power is a
+trademark of RCT Power GmbH; this integration is not affiliated with nor
+endorsed by RCT Power GmbH.
+
+Protocol knowledge
+------------------
+The frames, the CRC, the object ids and types, the inverter states and the
+fault table come from the document published by RCT Power GmbH, "RCT Power
+Serial Communication Protocol", version 1.14 (11.02.2022). The sign of the
+battery status bits and of the grid energy counters were cross-checked with
+the open source home-assistant-rct-power-integration (MIT). No code was
+copied from anywhere.
+
+No third-party runtime dependency besides the Gladys integration SDK.

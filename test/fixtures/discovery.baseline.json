@@ -1,0 +1,626 @@
+{
+  "devices": {
+    "storage": {
+      "external_id": "ext:test-integration:inverter:0046a2440123",
+      "should_poll": false,
+      "params": ["RCT_HOST", "RCT_PORT", "RCT_SERIAL"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:status",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:faults",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:solar_power",
+          "category": "energy-production-sensor",
+          "type": "power",
+          "unit": "watt",
+          "min": 0,
+          "max": 100000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:solar_power_a",
+          "category": "energy-production-sensor",
+          "type": "power",
+          "unit": "watt",
+          "min": 0,
+          "max": 100000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:solar_power_b",
+          "category": "energy-production-sensor",
+          "type": "power",
+          "unit": "watt",
+          "min": 0,
+          "max": 100000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:house_power",
+          "category": "energy-sensor",
+          "type": "power",
+          "unit": "watt",
+          "min": 0,
+          "max": 100000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:grid_power",
+          "category": "grid-sensor",
+          "type": "power",
+          "unit": "watt",
+          "min": -100000,
+          "max": 100000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:battery_level",
+          "category": "battery-storage",
+          "type": "battery-level",
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:battery_charge_power",
+          "category": "battery-storage",
+          "type": "charge-power",
+          "unit": "watt",
+          "min": 0,
+          "max": 100000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:battery_discharge_power",
+          "category": "battery-storage",
+          "type": "discharge-power",
+          "unit": "watt",
+          "min": 0,
+          "max": 100000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:battery_status",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:solar_today",
+          "category": "energy-production-sensor",
+          "type": "daily-production",
+          "unit": "kilowatt-hour",
+          "min": 0,
+          "max": 1000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:house_today",
+          "category": "energy-sensor",
+          "type": "index-today",
+          "unit": "kilowatt-hour",
+          "min": 0,
+          "max": 1000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:solar_index",
+          "category": "energy-production-sensor",
+          "type": "index",
+          "unit": "kilowatt-hour",
+          "min": 0,
+          "max": 100000000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:grid_import_index",
+          "category": "grid-sensor",
+          "type": "input-index",
+          "unit": "kilowatt-hour",
+          "min": 0,
+          "max": 100000000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:grid_export_index",
+          "category": "grid-sensor",
+          "type": "output-index",
+          "unit": "kilowatt-hour",
+          "min": 0,
+          "max": 100000000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:battery_charge_index",
+          "category": "battery-storage",
+          "type": "charge-index",
+          "unit": "kilowatt-hour",
+          "min": 0,
+          "max": 100000000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:battery_discharge_index",
+          "category": "battery-storage",
+          "type": "discharge-index",
+          "unit": "kilowatt-hour",
+          "min": 0,
+          "max": 100000000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:heat_sink_temperature",
+          "category": "device-temperature-sensor",
+          "type": "decimal",
+          "unit": "celsius",
+          "min": -40,
+          "max": 120,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0046a2440123:battery_temperature",
+          "category": "device-temperature-sensor",
+          "type": "decimal",
+          "unit": "celsius",
+          "min": -40,
+          "max": 120,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    },
+    "inverter": {
+      "external_id": "ext:test-integration:inverter:0066a2440001",
+      "should_poll": false,
+      "params": ["RCT_HOST", "RCT_PORT", "RCT_SERIAL"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:inverter:0066a2440001:status",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0066a2440001:faults",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0066a2440001:solar_power",
+          "category": "energy-production-sensor",
+          "type": "power",
+          "unit": "watt",
+          "min": 0,
+          "max": 100000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0066a2440001:house_power",
+          "category": "energy-sensor",
+          "type": "power",
+          "unit": "watt",
+          "min": 0,
+          "max": 100000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0066a2440001:grid_power",
+          "category": "grid-sensor",
+          "type": "power",
+          "unit": "watt",
+          "min": -100000,
+          "max": 100000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0066a2440001:solar_today",
+          "category": "energy-production-sensor",
+          "type": "daily-production",
+          "unit": "kilowatt-hour",
+          "min": 0,
+          "max": 1000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0066a2440001:house_today",
+          "category": "energy-sensor",
+          "type": "index-today",
+          "unit": "kilowatt-hour",
+          "min": 0,
+          "max": 1000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0066a2440001:solar_index",
+          "category": "energy-production-sensor",
+          "type": "index",
+          "unit": "kilowatt-hour",
+          "min": 0,
+          "max": 100000000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0066a2440001:grid_import_index",
+          "category": "grid-sensor",
+          "type": "input-index",
+          "unit": "kilowatt-hour",
+          "min": 0,
+          "max": 100000000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0066a2440001:grid_export_index",
+          "category": "grid-sensor",
+          "type": "output-index",
+          "unit": "kilowatt-hour",
+          "min": 0,
+          "max": 100000000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:inverter:0066a2440001:heat_sink_temperature",
+          "category": "device-temperature-sensor",
+          "type": "decimal",
+          "unit": "celsius",
+          "min": -40,
+          "max": 120,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    }
+  },
+  "manifest": {
+    "config_schema": [
+      {
+        "key": "intro",
+        "type": "section"
+      },
+      {
+        "key": "inverters",
+        "type": "string"
+      },
+      {
+        "key": "reading_interval",
+        "type": "select"
+      },
+      {
+        "key": "options",
+        "type": "section"
+      },
+      {
+        "key": "language",
+        "type": "select"
+      }
+    ],
+    "config_options": {
+      "reading_interval": ["10", "15", "30", "60"],
+      "language": ["auto", "en", "fr", "de", "es"]
+    },
+    "actions": ["test_connection"],
+    "widgets": [
+      {
+        "key": "live",
+        "settings": ["inverter"]
+      },
+      {
+        "key": "today",
+        "settings": ["inverter"]
+      }
+    ],
+    "scene_triggers": [
+      {
+        "key": "inverter_state_changed",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "state",
+            "options": [
+              "standby",
+              "initialization",
+              "efficiency",
+              "insulation_check",
+              "island_check",
+              "power_check",
+              "symmetry",
+              "relays_test",
+              "grid_passive",
+              "prepare_battery_passive",
+              "battery_passive",
+              "hardware_check",
+              "feed_in",
+              "unknown"
+            ]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "inverter",
+            "type": "string"
+          },
+          {
+            "key": "state",
+            "type": "string"
+          },
+          {
+            "key": "previous_state",
+            "type": "string"
+          },
+          {
+            "key": "state_label",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "fault_raised",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "inverter",
+            "type": "string"
+          },
+          {
+            "key": "fault_index",
+            "type": "number"
+          },
+          {
+            "key": "fault_text",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "fault_cleared",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "inverter",
+            "type": "string"
+          },
+          {
+            "key": "fault_index",
+            "type": "number"
+          },
+          {
+            "key": "fault_text",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "island_mode_changed",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "mode",
+            "options": ["started", "ended"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "inverter",
+            "type": "string"
+          },
+          {
+            "key": "mode",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "connection_changed",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "state",
+            "options": ["lost", "back"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "inverter",
+            "type": "string"
+          },
+          {
+            "key": "state",
+            "type": "string"
+          },
+          {
+            "key": "error",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "scene_actions": [
+      {
+        "key": "read_values",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "outputs": [
+          {
+            "key": "answered",
+            "type": "boolean"
+          },
+          {
+            "key": "solar_power_w",
+            "type": "number"
+          },
+          {
+            "key": "house_power_w",
+            "type": "number"
+          },
+          {
+            "key": "grid_power_w",
+            "type": "number"
+          },
+          {
+            "key": "battery_level",
+            "type": "number"
+          },
+          {
+            "key": "battery_power_w",
+            "type": "number"
+          },
+          {
+            "key": "solar_today_kwh",
+            "type": "number"
+          },
+          {
+            "key": "house_today_kwh",
+            "type": "number"
+          },
+          {
+            "key": "grid_import_today_kwh",
+            "type": "number"
+          },
+          {
+            "key": "grid_export_today_kwh",
+            "type": "number"
+          },
+          {
+            "key": "self_sufficiency_percent",
+            "type": "number"
+          },
+          {
+            "key": "state",
+            "type": "string"
+          },
+          {
+            "key": "faults",
+            "type": "string"
+          },
+          {
+            "key": "summary",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

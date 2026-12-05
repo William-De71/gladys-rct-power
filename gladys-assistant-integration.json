@@ -1,0 +1,1097 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "RCT Power",
+  "description": {
+    "en": "RCT Power inverters over the local network: solar, battery, grid, house, faults.",
+    "fr": "Onduleurs RCT Power en local : solaire, batterie, réseau, maison, défauts.",
+    "de": "RCT-Power-Wechselrichter lokal: Solar, Batterie, Netz, Haus, Störungen.",
+    "es": "Inversores RCT Power en red local: solar, batería, red, casa, fallos."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-rct-power:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["energy"],
+  "keywords": [
+    "RCT Power",
+    "Power Storage DC",
+    "Power Storage AC",
+    "onduleur",
+    "Wechselrichter",
+    "inversor",
+    "photovoltaïque",
+    "Photovoltaik",
+    "solar battery",
+    "Speicher"
+  ],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-rct-power/main/cover.jpg",
+  "transports": ["local"],
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "RCT Power inverter",
+        "fr": "Onduleur RCT Power",
+        "de": "RCT-Power-Wechselrichter",
+        "es": "Inversor RCT Power"
+      },
+      "description": {
+        "en": "The integration reads the inverter on your local network, without any account or cloud, over the protocol RCT Power publishes for its Wi-Fi board (TCP port 8899, the one the RCT Power app uses). It only reads: nothing is ever changed on the inverter. Give the inverter a fixed IP address in your router, then type it below. Close the RCT Power app when you can: the inverter serves one client at a time well.",
+        "fr": "L’intégration lit l’onduleur sur votre réseau local, sans compte ni cloud, avec le protocole que RCT Power publie pour sa carte Wi-Fi (port TCP 8899, celui de l’application RCT Power). Elle ne fait que lire : rien n’est jamais modifié sur l’onduleur. Donnez à l’onduleur une adresse IP fixe dans votre box, puis saisissez-la ci-dessous. Fermez l’application RCT Power quand vous le pouvez : l’onduleur sert bien un seul client à la fois.",
+        "de": "Die Integration liest den Wechselrichter im lokalen Netzwerk, ohne Konto und ohne Cloud, über das Protokoll, das RCT Power für seine WLAN-Karte veröffentlicht (TCP-Port 8899, den auch die RCT-Power-App nutzt). Sie liest nur: am Wechselrichter wird nie etwas geändert. Gib dem Wechselrichter im Router eine feste IP-Adresse und trage sie unten ein. Schließe die RCT-Power-App, wenn möglich: der Wechselrichter bedient gut nur einen Client gleichzeitig.",
+        "es": "La integración lee el inversor en su red local, sin cuenta ni nube, con el protocolo que RCT Power publica para su tarjeta Wi-Fi (puerto TCP 8899, el de la aplicación RCT Power). Solo lee: nunca se cambia nada en el inversor. Dé al inversor una dirección IP fija en su router y escríbala abajo. Cierre la aplicación RCT Power cuando pueda: el inversor atiende bien a un solo cliente a la vez."
+      },
+      "links": [
+        {
+          "url": "https://github.com/William-De71/gladys-rct-power/blob/main/docs/en.md",
+          "label": {
+            "en": "Integration documentation",
+            "fr": "Documentation de l’intégration",
+            "de": "Dokumentation der Integration",
+            "es": "Documentación de la integración"
+          }
+        },
+        {
+          "url": "https://www.rct-power.com",
+          "label": {
+            "en": "RCT Power",
+            "fr": "RCT Power",
+            "de": "RCT Power",
+            "es": "RCT Power"
+          }
+        }
+      ]
+    },
+    {
+      "key": "inverters",
+      "type": "string",
+      "required": true,
+      "label": {
+        "en": "Inverter addresses",
+        "fr": "Adresses des onduleurs",
+        "de": "Adressen der Wechselrichter",
+        "es": "Direcciones de los inversores"
+      },
+      "description": {
+        "en": "IP address of the Wi-Fi board; several separated by commas; port 8899 when absent.",
+        "fr": "Adresse IP de la carte Wi-Fi ; plusieurs séparées par des virgules ; port 8899 si absent.",
+        "de": "IP-Adresse der WLAN-Karte; mehrere durch Kommas getrennt; Port 8899, wenn keiner angegeben ist.",
+        "es": "Dirección IP de la tarjeta Wi-Fi; varias separadas por comas; puerto 8899 si no se indica."
+      },
+      "placeholder": {
+        "en": "192.168.1.50",
+        "fr": "192.168.1.50",
+        "de": "192.168.1.50",
+        "es": "192.168.1.50"
+      }
+    },
+    {
+      "key": "reading_interval",
+      "type": "select",
+      "default": "30",
+      "label": {
+        "en": "Reading interval",
+        "fr": "Intervalle de lecture",
+        "de": "Leseintervall",
+        "es": "Intervalo de lectura"
+      },
+      "description": {
+        "en": "How often the powers are read. The energy counters are read every 5 minutes.",
+        "fr": "Fréquence de lecture des puissances. Les compteurs d’énergie sont lus toutes les 5 minutes.",
+        "de": "Wie oft die Leistungen gelesen werden. Die Energiezähler werden alle 5 Minuten gelesen.",
+        "es": "Frecuencia de lectura de las potencias. Los contadores de energía se leen cada 5 minutos."
+      },
+      "options": [
+        {
+          "value": "10",
+          "label": {
+            "en": "10 seconds",
+            "fr": "10 secondes",
+            "de": "10 Sekunden",
+            "es": "10 segundos"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "15 seconds",
+            "fr": "15 secondes",
+            "de": "15 Sekunden",
+            "es": "15 segundos"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30 seconds",
+            "fr": "30 secondes",
+            "de": "30 Sekunden",
+            "es": "30 segundos"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "60 seconds",
+            "fr": "60 secondes",
+            "de": "60 Sekunden",
+            "es": "60 segundos"
+          }
+        }
+      ]
+    },
+    {
+      "key": "options",
+      "type": "section",
+      "label": {
+        "en": "Options",
+        "fr": "Options",
+        "de": "Optionen",
+        "es": "Opciones"
+      }
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "default": "auto",
+      "label": {
+        "en": "Language of the texts",
+        "fr": "Langue des textes",
+        "de": "Sprache der Texte",
+        "es": "Idioma de los textos"
+      },
+      "description": {
+        "en": "Feature names, states and the texts given to scenes. Automatic: the language of the last widget shown.",
+        "fr": "Noms des fonctionnalités, états et textes transmis aux scènes. Automatique : la langue du dernier widget affiché.",
+        "de": "Namen der Funktionen, Zustände und an Szenen übergebene Texte. Automatisch: die Sprache des zuletzt angezeigten Widgets.",
+        "es": "Nombres de las funciones, estados y textos pasados a las escenas. Automático: el idioma del último widget mostrado."
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "es": "Automático"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "English",
+            "de": "English",
+            "es": "English"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "Français",
+            "fr": "Français",
+            "de": "Français",
+            "es": "Français"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "Deutsch",
+            "fr": "Deutsch",
+            "de": "Deutsch",
+            "es": "Deutsch"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Español",
+            "fr": "Español",
+            "de": "Español",
+            "es": "Español"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "description": {
+        "en": "Reads each inverter and shows what it answers.",
+        "fr": "Lit chaque onduleur et affiche ce qu’il répond.",
+        "de": "Liest jeden Wechselrichter und zeigt, was er antwortet.",
+        "es": "Lee cada inversor y muestra lo que responde."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "live",
+      "icon": "sun",
+      "label": {
+        "en": "Solar live",
+        "fr": "Solaire en direct",
+        "de": "Solar live",
+        "es": "Solar en directo"
+      },
+      "description": {
+        "en": "Solar, house, grid and battery powers, battery level, inverter state and faults.",
+        "fr": "Puissances solaire, maison, réseau et batterie, niveau de batterie, état et défauts.",
+        "de": "Solar-, Haus-, Netz- und Batterieleistung, Batteriestand, Zustand und Störungen.",
+        "es": "Potencias solar, casa, red y batería, nivel de batería, estado y fallos."
+      },
+      "settings": [
+        {
+          "key": "inverter",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Inverter",
+            "fr": "Onduleur",
+            "de": "Wechselrichter",
+            "es": "Inversor"
+          },
+          "description": {
+            "en": "Empty: the first inverter.",
+            "fr": "Vide : le premier onduleur.",
+            "de": "Leer: der erste Wechselrichter.",
+            "es": "Vacío: el primer inversor."
+          }
+        }
+      ]
+    },
+    {
+      "key": "today",
+      "icon": "bar-chart-2",
+      "label": {
+        "en": "Solar today",
+        "fr": "Solaire du jour",
+        "de": "Solar heute",
+        "es": "Solar de hoy"
+      },
+      "description": {
+        "en": "Production, consumption, import and export of the day, self-sufficiency, battery health.",
+        "fr": "Production, consommation, soutirage et injection du jour, autonomie, santé de la batterie.",
+        "de": "Ertrag, Verbrauch, Bezug und Einspeisung des Tages, Autarkie, Batteriezustand.",
+        "es": "Producción, consumo, consumo de red y vertido del día, autosuficiencia, salud de la batería."
+      },
+      "settings": [
+        {
+          "key": "inverter",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Inverter",
+            "fr": "Onduleur",
+            "de": "Wechselrichter",
+            "es": "Inversor"
+          },
+          "description": {
+            "en": "Empty: the first inverter.",
+            "fr": "Vide : le premier onduleur.",
+            "de": "Leer: der erste Wechselrichter.",
+            "es": "Vacío: el primer inversor."
+          }
+        }
+      ]
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "inverter_state_changed",
+      "label": {
+        "en": "RCT Power: inverter state changed",
+        "fr": "RCT Power : changement d’état de l’onduleur",
+        "de": "RCT Power: Zustand des Wechselrichters geändert",
+        "es": "RCT Power: cambio de estado del inversor"
+      },
+      "description": {
+        "en": "The operating state changes, for example from standby to feed-in.",
+        "fr": "L’état de fonctionnement change, par exemple de veille à injection.",
+        "de": "Der Betriebszustand ändert sich, zum Beispiel von Standby zu Einspeisung.",
+        "es": "El estado de funcionamiento cambia, por ejemplo de espera a vertido."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Inverter",
+            "fr": "Onduleur",
+            "de": "Wechselrichter",
+            "es": "Inversor"
+          },
+          "description": {
+            "en": "Leave empty for any inverter.",
+            "fr": "Laissez vide pour tout onduleur.",
+            "de": "Leer lassen für jeden Wechselrichter.",
+            "es": "Déjelo vacío para cualquier inversor."
+          }
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
+          "description": {
+            "en": "Leave empty for any state.",
+            "fr": "Laissez vide pour tout état.",
+            "de": "Leer lassen für jeden Zustand.",
+            "es": "Déjelo vacío para cualquier estado."
+          },
+          "options": [
+            {
+              "value": "standby",
+              "label": {
+                "en": "Standby",
+                "fr": "Veille",
+                "de": "Standby",
+                "es": "En espera"
+              }
+            },
+            {
+              "value": "initialization",
+              "label": {
+                "en": "Initialization",
+                "fr": "Initialisation",
+                "de": "Initialisierung",
+                "es": "Inicialización"
+              }
+            },
+            {
+              "value": "efficiency",
+              "label": {
+                "en": "Efficiency (test)",
+                "fr": "Rendement (test)",
+                "de": "Wirkungsgrad (Test)",
+                "es": "Rendimiento (prueba)"
+              }
+            },
+            {
+              "value": "insulation_check",
+              "label": {
+                "en": "Insulation check",
+                "fr": "Contrôle d’isolement",
+                "de": "Isolationsprüfung",
+                "es": "Control de aislamiento"
+              }
+            },
+            {
+              "value": "island_check",
+              "label": {
+                "en": "Island check",
+                "fr": "Contrôle d’îlotage",
+                "de": "Inselprüfung",
+                "es": "Comprobación de isla"
+              }
+            },
+            {
+              "value": "power_check",
+              "label": {
+                "en": "Power check",
+                "fr": "Contrôle de puissance",
+                "de": "Leistungsprüfung",
+                "es": "Comprobación de potencia"
+              }
+            },
+            {
+              "value": "symmetry",
+              "label": {
+                "en": "DC link alignment",
+                "fr": "Équilibrage du bus continu",
+                "de": "Zwischenkreis-Abgleich",
+                "es": "Equilibrado del bus de continua"
+              }
+            },
+            {
+              "value": "relays_test",
+              "label": {
+                "en": "Relays test",
+                "fr": "Test des relais",
+                "de": "Relaistest",
+                "es": "Prueba de relés"
+              }
+            },
+            {
+              "value": "grid_passive",
+              "label": {
+                "en": "Grid passive",
+                "fr": "Réseau passif",
+                "de": "Netz passiv",
+                "es": "Red pasiva"
+              }
+            },
+            {
+              "value": "prepare_battery_passive",
+              "label": {
+                "en": "Preparing battery passive",
+                "fr": "Préparation batterie passive",
+                "de": "Vorbereitung Batterie passiv",
+                "es": "Preparando batería pasiva"
+              }
+            },
+            {
+              "value": "battery_passive",
+              "label": {
+                "en": "Battery passive (off grid)",
+                "fr": "Batterie passive (hors réseau)",
+                "de": "Batterie passiv (netzgetrennt)",
+                "es": "Batería pasiva (sin red)"
+              }
+            },
+            {
+              "value": "hardware_check",
+              "label": {
+                "en": "Hardware check",
+                "fr": "Contrôle matériel",
+                "de": "Hardwareprüfung",
+                "es": "Comprobación del hardware"
+              }
+            },
+            {
+              "value": "feed_in",
+              "label": {
+                "en": "Feed-in",
+                "fr": "Injection",
+                "de": "Einspeisung",
+                "es": "Vertido"
+              }
+            },
+            {
+              "value": "unknown",
+              "label": {
+                "en": "Unknown",
+                "fr": "Inconnu",
+                "de": "Unbekannt",
+                "es": "Desconocido"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "inverter",
+          "type": "string",
+          "label": {
+            "en": "Inverter name",
+            "fr": "Nom de l’onduleur",
+            "de": "Name des Wechselrichters",
+            "es": "Nombre del inversor"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state (key)",
+            "fr": "Nouvel état (clé)",
+            "de": "Neuer Zustand (Schlüssel)",
+            "es": "Nuevo estado (clave)"
+          }
+        },
+        {
+          "key": "previous_state",
+          "type": "string",
+          "label": {
+            "en": "Previous state (key)",
+            "fr": "État précédent (clé)",
+            "de": "Vorheriger Zustand (Schlüssel)",
+            "es": "Estado anterior (clave)"
+          }
+        },
+        {
+          "key": "state_label",
+          "type": "string",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "fault_raised",
+      "label": {
+        "en": "RCT Power: fault raised",
+        "fr": "RCT Power : défaut apparu",
+        "de": "RCT Power: Störung aufgetreten",
+        "es": "RCT Power: fallo aparecido"
+      },
+      "description": {
+        "en": "The inverter reports a fault of the manufacturer’s table (insulation, grid voltage, battery…).",
+        "fr": "L’onduleur signale un défaut de la table du fabricant (isolement, tension réseau, batterie…).",
+        "de": "Der Wechselrichter meldet eine Störung aus der Herstellertabelle (Isolation, Netzspannung, Batterie…).",
+        "es": "El inversor indica un fallo de la tabla del fabricante (aislamiento, tensión de red, batería…)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Inverter",
+            "fr": "Onduleur",
+            "de": "Wechselrichter",
+            "es": "Inversor"
+          },
+          "description": {
+            "en": "Leave empty for any inverter.",
+            "fr": "Laissez vide pour tout onduleur.",
+            "de": "Leer lassen für jeden Wechselrichter.",
+            "es": "Déjelo vacío para cualquier inversor."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "inverter",
+          "type": "string",
+          "label": {
+            "en": "Inverter name",
+            "fr": "Nom de l’onduleur",
+            "de": "Name des Wechselrichters",
+            "es": "Nombre del inversor"
+          }
+        },
+        {
+          "key": "fault_index",
+          "type": "number",
+          "label": {
+            "en": "Fault number",
+            "fr": "Numéro du défaut",
+            "de": "Störungsnummer",
+            "es": "Número del fallo"
+          }
+        },
+        {
+          "key": "fault_text",
+          "type": "string",
+          "label": {
+            "en": "Fault (manufacturer’s text)",
+            "fr": "Défaut (texte du fabricant)",
+            "de": "Störung (Herstellertext)",
+            "es": "Fallo (texto del fabricante)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "fault_cleared",
+      "label": {
+        "en": "RCT Power: fault cleared",
+        "fr": "RCT Power : défaut disparu",
+        "de": "RCT Power: Störung behoben",
+        "es": "RCT Power: fallo resuelto"
+      },
+      "description": {
+        "en": "A fault reported before is gone.",
+        "fr": "Un défaut signalé auparavant a disparu.",
+        "de": "Eine zuvor gemeldete Störung ist verschwunden.",
+        "es": "Un fallo indicado antes ha desaparecido."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Inverter",
+            "fr": "Onduleur",
+            "de": "Wechselrichter",
+            "es": "Inversor"
+          },
+          "description": {
+            "en": "Leave empty for any inverter.",
+            "fr": "Laissez vide pour tout onduleur.",
+            "de": "Leer lassen für jeden Wechselrichter.",
+            "es": "Déjelo vacío para cualquier inversor."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "inverter",
+          "type": "string",
+          "label": {
+            "en": "Inverter name",
+            "fr": "Nom de l’onduleur",
+            "de": "Name des Wechselrichters",
+            "es": "Nombre del inversor"
+          }
+        },
+        {
+          "key": "fault_index",
+          "type": "number",
+          "label": {
+            "en": "Fault number",
+            "fr": "Numéro du défaut",
+            "de": "Störungsnummer",
+            "es": "Número del fallo"
+          }
+        },
+        {
+          "key": "fault_text",
+          "type": "string",
+          "label": {
+            "en": "Fault (manufacturer’s text)",
+            "fr": "Défaut (texte du fabricant)",
+            "de": "Störung (Herstellertext)",
+            "es": "Fallo (texto del fabricante)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "island_mode_changed",
+      "label": {
+        "en": "RCT Power: off grid (power cut)",
+        "fr": "RCT Power : hors réseau (coupure)",
+        "de": "RCT Power: netzgetrennt (Stromausfall)",
+        "es": "RCT Power: sin red (corte de luz)"
+      },
+      "description": {
+        "en": "The inverter separates from the grid and runs the house on the battery, or comes back to the grid.",
+        "fr": "L’onduleur se sépare du réseau et alimente la maison sur batterie, ou revient sur le réseau.",
+        "de": "Der Wechselrichter trennt sich vom Netz und versorgt das Haus aus der Batterie, oder kehrt ans Netz zurück.",
+        "es": "El inversor se separa de la red y alimenta la casa con la batería, o vuelve a la red."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Inverter",
+            "fr": "Onduleur",
+            "de": "Wechselrichter",
+            "es": "Inversor"
+          },
+          "description": {
+            "en": "Leave empty for any inverter.",
+            "fr": "Laissez vide pour tout onduleur.",
+            "de": "Leer lassen für jeden Wechselrichter.",
+            "es": "Déjelo vacío para cualquier inversor."
+          }
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Change",
+            "fr": "Changement",
+            "de": "Änderung",
+            "es": "Cambio"
+          },
+          "description": {
+            "en": "Leave empty for both.",
+            "fr": "Laissez vide pour les deux.",
+            "de": "Leer lassen für beide.",
+            "es": "Déjelo vacío para ambos."
+          },
+          "options": [
+            {
+              "value": "started",
+              "label": {
+                "en": "Grid lost, on battery",
+                "fr": "Réseau perdu, sur batterie",
+                "de": "Netz weg, auf Batterie",
+                "es": "Red perdida, con batería"
+              }
+            },
+            {
+              "value": "ended",
+              "label": {
+                "en": "Back on the grid",
+                "fr": "Retour sur le réseau",
+                "de": "Wieder am Netz",
+                "es": "De vuelta a la red"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "inverter",
+          "type": "string",
+          "label": {
+            "en": "Inverter name",
+            "fr": "Nom de l’onduleur",
+            "de": "Name des Wechselrichters",
+            "es": "Nombre del inversor"
+          }
+        },
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Change (started or ended)",
+            "fr": "Changement (started ou ended)",
+            "de": "Änderung (started oder ended)",
+            "es": "Cambio (started o ended)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "connection_changed",
+      "label": {
+        "en": "RCT Power: connection lost or back",
+        "fr": "RCT Power : connexion perdue ou revenue",
+        "de": "RCT Power: Verbindung verloren oder zurück",
+        "es": "RCT Power: conexión perdida o recuperada"
+      },
+      "description": {
+        "en": "The inverter stops answering (after three readings in a row), or answers again.",
+        "fr": "L’onduleur ne répond plus (après trois lectures de suite), ou répond de nouveau.",
+        "de": "Der Wechselrichter antwortet nicht mehr (nach drei Lesungen in Folge) oder wieder.",
+        "es": "El inversor deja de responder (tras tres lecturas seguidas) o vuelve a responder."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Inverter",
+            "fr": "Onduleur",
+            "de": "Wechselrichter",
+            "es": "Inversor"
+          },
+          "description": {
+            "en": "Leave empty for any inverter.",
+            "fr": "Laissez vide pour tout onduleur.",
+            "de": "Leer lassen für jeden Wechselrichter.",
+            "es": "Déjelo vacío para cualquier inversor."
+          }
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Change",
+            "fr": "Changement",
+            "de": "Änderung",
+            "es": "Cambio"
+          },
+          "description": {
+            "en": "Leave empty for both.",
+            "fr": "Laissez vide pour les deux.",
+            "de": "Leer lassen für beide.",
+            "es": "Déjelo vacío para ambos."
+          },
+          "options": [
+            {
+              "value": "lost",
+              "label": {
+                "en": "Lost",
+                "fr": "Perdue",
+                "de": "Verloren",
+                "es": "Perdida"
+              }
+            },
+            {
+              "value": "back",
+              "label": {
+                "en": "Back",
+                "fr": "Revenue",
+                "de": "Zurück",
+                "es": "Recuperada"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "inverter",
+          "type": "string",
+          "label": {
+            "en": "Inverter name",
+            "fr": "Nom de l’onduleur",
+            "de": "Name des Wechselrichters",
+            "es": "Nombre del inversor"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Change (lost or back)",
+            "fr": "Changement (lost ou back)",
+            "de": "Änderung (lost oder back)",
+            "es": "Cambio (lost o back)"
+          }
+        },
+        {
+          "key": "error",
+          "type": "string",
+          "label": {
+            "en": "Error",
+            "fr": "Erreur",
+            "de": "Fehler",
+            "es": "Error"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "read_values",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "RCT Power: read the values",
+        "fr": "RCT Power : lire les valeurs",
+        "de": "RCT Power: Werte lesen",
+        "es": "RCT Power: leer los valores"
+      },
+      "description": {
+        "en": "Reads the inverter now and gives its powers, battery and energy of the day to the next steps.",
+        "fr": "Lit l’onduleur maintenant et transmet ses puissances, sa batterie et l’énergie du jour aux étapes suivantes.",
+        "de": "Liest den Wechselrichter jetzt und gibt Leistungen, Batterie und Tagesenergie an die nächsten Schritte weiter.",
+        "es": "Lee el inversor ahora y pasa sus potencias, batería y energía del día a los pasos siguientes."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Inverter",
+            "fr": "Onduleur",
+            "de": "Wechselrichter",
+            "es": "Inversor"
+          },
+          "description": {
+            "en": "Empty: the first inverter.",
+            "fr": "Vide : le premier onduleur.",
+            "de": "Leer: der erste Wechselrichter.",
+            "es": "Vacío: el primer inversor."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "answered",
+          "type": "boolean",
+          "label": {
+            "en": "Answered now",
+            "fr": "A répondu",
+            "de": "Hat geantwortet",
+            "es": "Ha respondido"
+          }
+        },
+        {
+          "key": "solar_power_w",
+          "type": "number",
+          "label": {
+            "en": "Solar (W)",
+            "fr": "Solaire (W)",
+            "de": "Solar (W)",
+            "es": "Solar (W)"
+          }
+        },
+        {
+          "key": "house_power_w",
+          "type": "number",
+          "label": {
+            "en": "House (W)",
+            "fr": "Maison (W)",
+            "de": "Haus (W)",
+            "es": "Casa (W)"
+          }
+        },
+        {
+          "key": "grid_power_w",
+          "type": "number",
+          "label": {
+            "en": "Grid (W, negative = export)",
+            "fr": "Réseau (W, négatif = injection)",
+            "de": "Netz (W, negativ = Einspeisung)",
+            "es": "Red (W, negativo = vertido)"
+          }
+        },
+        {
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Batterie (%)",
+            "es": "Batería (%)"
+          }
+        },
+        {
+          "key": "battery_power_w",
+          "type": "number",
+          "label": {
+            "en": "Battery (W, negative = charging)",
+            "fr": "Batterie (W, négatif = charge)",
+            "de": "Batterie (W, negativ = Laden)",
+            "es": "Batería (W, negativo = carga)"
+          }
+        },
+        {
+          "key": "solar_today_kwh",
+          "type": "number",
+          "label": {
+            "en": "Solar today (kWh)",
+            "fr": "Solaire du jour (kWh)",
+            "de": "Solar heute (kWh)",
+            "es": "Solar hoy (kWh)"
+          }
+        },
+        {
+          "key": "house_today_kwh",
+          "type": "number",
+          "label": {
+            "en": "House today (kWh)",
+            "fr": "Maison du jour (kWh)",
+            "de": "Haus heute (kWh)",
+            "es": "Casa hoy (kWh)"
+          }
+        },
+        {
+          "key": "grid_import_today_kwh",
+          "type": "number",
+          "label": {
+            "en": "Imported today (kWh)",
+            "fr": "Soutiré du jour (kWh)",
+            "de": "Heute bezogen (kWh)",
+            "es": "Consumido hoy (kWh)"
+          }
+        },
+        {
+          "key": "grid_export_today_kwh",
+          "type": "number",
+          "label": {
+            "en": "Exported today (kWh)",
+            "fr": "Injecté du jour (kWh)",
+            "de": "Heute eingespeist (kWh)",
+            "es": "Vertido hoy (kWh)"
+          }
+        },
+        {
+          "key": "self_sufficiency_percent",
+          "type": "number",
+          "label": {
+            "en": "Self-sufficiency (%)",
+            "fr": "Autonomie (%)",
+            "de": "Autarkie (%)",
+            "es": "Autosuficiencia (%)"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Inverter state",
+            "fr": "État de l’onduleur",
+            "de": "Zustand des Wechselrichters",
+            "es": "Estado del inversor"
+          }
+        },
+        {
+          "key": "faults",
+          "type": "string",
+          "label": {
+            "en": "Faults",
+            "fr": "Défauts",
+            "de": "Störungen",
+            "es": "Fallos"
+          }
+        },
+        {
+          "key": "summary",
+          "type": "string",
+          "label": {
+            "en": "Summary",
+            "fr": "Résumé",
+            "de": "Zusammenfassung",
+            "es": "Resumen"
+          }
+        }
+      ]
+    }
+  ]
+}
